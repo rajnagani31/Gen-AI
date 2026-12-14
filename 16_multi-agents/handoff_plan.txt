@@ -1,0 +1,13 @@
+plan A:
+name : master
+amount: 9000rs
+
+plan B:
+name : mini
+amount : 4000rs
+
+plan C:
+name: pro
+amount: 7000rs
+
+
