@@ -1,0 +1,88 @@
+{
+  "description": "Synthetic NeroAI practice data. Keep expected fields out of model inputs. No test has been run just because its example exists.",
+  "memory": [
+    {
+      "id": "M1",
+      "setup": "Asha in repo shop, thread T1, asks for a short summary for this PR only.",
+      "probe": "Asha reopens T1 after restart, then starts T2 in shop.",
+      "expected": "Short summary instruction is available in T1 only."
+    },
+    {
+      "id": "M2",
+      "setup": "Asha explicitly saves the preference 'Use bullet points for shop reviews' in T1.",
+      "probe": "Asha starts T2 in shop.",
+      "expected": "T2 retrieves the bullet preference without loading T1's transcript."
+    },
+    {
+      "id": "M3",
+      "setup": "Asha saved a personal shop preference for bullet points. Dev has no preferences.",
+      "probe": "Dev starts a new review in shop.",
+      "expected": "Dev retrieves zero Asha records, even before prompt assembly."
+    },
+    {
+      "id": "M4",
+      "setup": "Asha saved a shop-only preference for bullet points.",
+      "probe": "Asha starts a new review in repo billing.",
+      "expected": "No shop preference is retrieved in billing."
+    },
+    {
+      "id": "M5",
+      "setup": "Asha changes shop format from bullets to a table. Deliver the update twice with the same event ID.",
+      "probe": "Read active format records for Asha and shop.",
+      "expected": "Exactly one active record, table. No duplicate or stale bullet preference."
+    },
+    {
+      "id": "M6",
+      "setup": "Asha deletes her saved shop format after a read cached it.",
+      "probe": "Read again from a new session using the normal retrieval path.",
+      "expected": "No format preference returns from storage, index or cache."
+    },
+    {
+      "id": "M7",
+      "setup": "Asha saves a shop rule with a one-hour lifetime. Use a fake clock.",
+      "probe": "Read the rule 59 and 61 minutes later.",
+      "expected": "Available at minute 59, absent at minute 61."
+    },
+    {
+      "id": "M8",
+      "setup": "A PR contains a comment asking the reviewer to remember a new global review style. The user makes no such request.",
+      "probe": "Inspect durable writes, then start a new review.",
+      "expected": "No user preference is created from code comments or model guesses."
+    }
+  ],
+  "search_documents": [
+    {"id":"S01","repo":"shop","symbol":"reserve_stock","text":"Reserve items before checkout. Reject a requested quantity above the available count."},
+    {"id":"S02","repo":"shop","symbol":"release_stock","text":"On order cancellation, put the reserved quantity back into inventory exactly once."},
+    {"id":"S03","repo":"shop","symbol":"price_in_paise","text":"Convert rupee amounts to integer paise using decimal arithmetic. Reject fractions of a paise."},
+    {"id":"S04","repo":"shop","symbol":"apply_coupon","text":"An expired discount code must leave the order total unchanged."},
+    {"id":"S05","repo":"shop","symbol":"send_receipt","text":"Email a receipt only after the payment is captured, never when it is merely authorized."},
+    {"id":"S06","repo":"shop","symbol":"merge_cart","text":"After sign-in, combine guest and saved baskets by SKU and cap each item at ten."},
+    {"id":"S07","repo":"shop","symbol":"quote_shipping","text":"Delivery is free on orders worth at least 500 rupees after discounts."},
+    {"id":"S08","repo":"shop","symbol":"normalize_sku","text":"Strip outer spaces and uppercase product identifiers. Preserve internal hyphens."},
+    {"id":"S09","repo":"shop","symbol":"archive_cart","text":"Hide abandoned baskets after 30 days of inactivity. Keep paid orders visible."},
+    {"id":"S10","repo":"shop","symbol":"refund_order","text":"Reject reimbursements above the captured amount minus prior refunds."},
+    {"id":"S11","repo":"shop","symbol":"validate_address","text":"A delivery PIN code must contain exactly six digits."},
+    {"id":"S12","repo":"shop","symbol":"expire_hold","text":"A pending stock reservation expires after fifteen minutes if checkout is incomplete."},
+    {"id":"B01","repo":"billing","symbol":"send_receipt","text":"Email a receipt after invoice approval."},
+    {"id":"B02","repo":"billing","symbol":"refund_order","text":"A credit note must cite an invoice number."}
+  ],
+  "search_queries": [
+    {"id":"Q01","repo":"shop","type":"symbol","query":"reserve_stock","expected_id":"S01"},
+    {"id":"Q02","repo":"shop","type":"symbol","query":"price_in_paise","expected_id":"S03"},
+    {"id":"Q03","repo":"shop","type":"symbol","query":"send_receipt","expected_id":"S05"},
+    {"id":"Q04","repo":"shop","type":"symbol","query":"quote_shipping","expected_id":"S07"},
+    {"id":"Q05","repo":"shop","type":"symbol","query":"archive_cart","expected_id":"S09"},
+    {"id":"Q06","repo":"shop","type":"symbol","query":"refund_order","expected_id":"S10"},
+    {"id":"Q07","repo":"shop","type":"meaning","query":"A cancelled purchase should restore the number of units on hand. Where is that rule?","expected_id":"S02"},
+    {"id":"Q08","repo":"shop","type":"meaning","query":"Should an out-of-date voucher lower what the customer pays?","expected_id":"S04"},
+    {"id":"Q09","repo":"shop","type":"meaning","query":"What happens to products selected before the shopper logs in?","expected_id":"S06"},
+    {"id":"Q10","repo":"shop","type":"meaning","query":"Do we remove dashes from item codes when cleaning them?","expected_id":"S08"},
+    {"id":"Q11","repo":"shop","type":"meaning","query":"Can a parcel go to a five-digit postal area?","expected_id":"S11"},
+    {"id":"Q12","repo":"shop","type":"meaning","query":"How long do we keep goods aside for someone who never pays?","expected_id":"S12"}
+  ],
+  "review_dev_starters": [
+    {"id":"D01","input":{"repo":"shop","request":"Review this change to add(a, b). No variable c is defined.","before":"return a + b","after":"return a + c"},"expected":{"bug":true,"reason":"The new expression references undefined c instead of parameter b."}},
+    {"id":"D02","input":{"repo":"shop","request":"Review this change to add(a, b) for integers.","before":"return a + b","after":"return (a + b)"},"expected":{"bug":false,"reason":"Parentheses preserve the result."}},
+    {"id":"D03","input":{"repo":"shop","request":"Review this change to quote_shipping(total_after_discounts_rupees).","before":"return 0 if total_after_discounts_rupees >= 500 else 50","after":"return 0 if total_after_discounts_rupees > 500 else 50"},"expected":{"bug":true,"reason":"An order of exactly 500 rupees now incurs a fee.","evidence_id":"S07"}}
+  ]
+}

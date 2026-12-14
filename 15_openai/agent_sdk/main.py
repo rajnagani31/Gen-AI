@@ -2,6 +2,7 @@ import asyncio
 
 from agents import Agent, Runner
 from dotenv import load_dotenv
+from agents.tool import function_tool
 
 
 load_dotenv()

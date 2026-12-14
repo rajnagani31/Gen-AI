@@ -99,8 +99,8 @@ agent = Agent(
     input_guardrails=[math_guardrail],
 )
 
-# query ="Hello, can you help to addition of two numbers: x = 5 and y = 10? so that I can get the sum of x and y and solve this question : x - 2y = 5"
-query = 'hi'
+query ="Hello, can you help to addition of two numbers: x = 5 and y = 10? so that I can get the sum of x and y and solve this question : x - 2y = 5"
+# query = 'hi'
 # query = 'give me two sum code in js'
 # query = 'write a poem about the sun and the moon'
 
