@@ -1,4 +1,4 @@
-{
+j{
   "description": "Synthetic NeroAI practice data. Keep expected fields out of model inputs. No test has been run just because its example exists.",
   "memory": [
     {

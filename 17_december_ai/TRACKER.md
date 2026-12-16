@@ -17,14 +17,14 @@ Multi-agent is already covered in your Notion notes. A useful warm-up is to expl
 
 ## Nightly routine · IST
 
-| Time | Focus |
-| --- | --- |
-| 8:30–9:00 PM | Recall yesterday's failure from memory. Read one targeted section and predict tonight's result. |
-| 9:00–10:20 PM | First check-in. Build one change in the practice lab and keep the inputs fixed. |
-| 10:20–10:30 PM | Break. |
-| 10:30–11:00 PM | Run the test, try a counterexample and record the observed result. |
-| 11:00–11:15 PM | Write a short takeaway in Notion. Include the rule, a failure, the evidence and what you would change. |
-| 11:15–11:30 PM | Second check-in. Log actual minutes, result and blocker. At the end of a topic, answer interview questions one at a time. |
+| Time | Focus | Task complete (bool) |
+| --- | --- | --- |
+| 8:30–9:00 PM | Recall yesterday's failure from memory. Read one targeted section and predict tonight's result. | false |
+| 9:00–10:20 PM | First check-in. Build one change in the practice lab and keep the inputs fixed. | false |
+| 10:20–10:30 PM | Break. | false |
+| 10:30–11:00 PM | Run the test, try a counterexample and record the observed result. | false |
+| 11:00–11:15 PM | Write a short takeaway in Notion. Include the rule, a failure, the evidence and what you would change. | false |
+| 11:15–11:30 PM | Second check-in. Log actual minutes, result and blocker. At the end of a topic, answer interview questions one at a time. | false |
 
 **Tonight, December 14** — Start at the current time. Use 20 minutes to predict M1 and M2, 20 to try them with two thread IDs and the rest to record what happened. A paper walkthrough counts as practice. Mark the test complete only after running it.
 
@@ -110,8 +110,8 @@ This log starts empty. Update the dated row from an explicit check-in or observe
 
 | Dec | Minutes | Explained | Ran test | Notion | Result or blocker |
 | --- | ---: | --- | --- | --- | --- |
-| 14 | — | — | — | — | — |
-| 15 | — | — | — | — | — |
+| 14 | — | Yes | Yes: fresh-process reads from `18_memoery/memory.db` | Pending | Restart check confirms T1 returns the one-off instruction and saved preference; T2 returns only the saved preference. User explained the thread-scoped versus cross-thread preference behavior. Study minutes were not reported. |
+| 15 | — | — | Yes: isolated M3/M4 read checks | Pending | Task complete: `true` (practical). `18_memoery/02_user_repo_scop.py` stores user, repo, key, source and version. Verified Asha/shop returned `bullet_points`, Dev/shop returned `None`, and Asha/billing returned `None` in a clean database. Explanation and study minutes remain unconfirmed. |
 | 16 | — | — | — | — | — |
 | 17 | — | — | — | — | — |
 | 18 | — | — | — | — | — |

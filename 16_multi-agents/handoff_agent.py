@@ -4,7 +4,7 @@ load_dotenv()
 from agents.tool import function_tool
 from agents.decorators import tool
 from agents.extensions.handoff_prompt import RECOMMENDED_PROMPT_PREFIX
-
+import json
 
 file_path = "handoff_plan.txt"
 
@@ -118,8 +118,9 @@ async def main():
     # user_query = "I want to refund my plan mini and process. id = abc123"
     user_query= 'what is my name?'
     # user_query = 'my name is raj'
-    result = await Runner.run(reception_agent, user_query, session=session)  # type: ignore
-    print(result.final_output)
+    result = await Runner.run_sync(reception_agent, user_query, session=session)  # type: ignore
+    # print(result.final_output)
+    print(json.dumps(result.to_input_list(), indent=4, default=str))
     print("[Full Result]", result)
 
     print("History", 
