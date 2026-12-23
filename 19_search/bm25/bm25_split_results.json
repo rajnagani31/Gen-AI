@@ -1,0 +1,170 @@
+[
+  {
+    "query_id": "Q01",
+    "type": "symbol",
+    "query": "reserve_stock",
+    "expected_id": "S01",
+    "retrieved_ids": [
+      "S01",
+      "S02",
+      "S12"
+    ],
+    "rank": 1,
+    "latency_ms": 0.04,
+    "wrong_repo_ids": []
+  },
+  {
+    "query_id": "Q02",
+    "type": "symbol",
+    "query": "price_in_paise",
+    "expected_id": "S03",
+    "retrieved_ids": [
+      "S03",
+      "S06",
+      "S01"
+    ],
+    "rank": 1,
+    "latency_ms": 0.06,
+    "wrong_repo_ids": []
+  },
+  {
+    "query_id": "Q03",
+    "type": "symbol",
+    "query": "send_receipt",
+    "expected_id": "S05",
+    "retrieved_ids": [
+      "S05",
+      "S01",
+      "S02"
+    ],
+    "rank": 1,
+    "latency_ms": 0.04,
+    "wrong_repo_ids": []
+  },
+  {
+    "query_id": "Q04",
+    "type": "symbol",
+    "query": "quote_shipping",
+    "expected_id": "S07",
+    "retrieved_ids": [
+      "S07",
+      "S01",
+      "S02"
+    ],
+    "rank": 1,
+    "latency_ms": 0.05,
+    "wrong_repo_ids": []
+  },
+  {
+    "query_id": "Q05",
+    "type": "symbol",
+    "query": "archive_cart",
+    "expected_id": "S09",
+    "retrieved_ids": [
+      "S09",
+      "S06",
+      "S01"
+    ],
+    "rank": 1,
+    "latency_ms": 0.03,
+    "wrong_repo_ids": []
+  },
+  {
+    "query_id": "Q06",
+    "type": "symbol",
+    "query": "refund_order",
+    "expected_id": "S10",
+    "retrieved_ids": [
+      "S10",
+      "S04",
+      "S02"
+    ],
+    "rank": 1,
+    "latency_ms": 0.03,
+    "wrong_repo_ids": []
+  },
+  {
+    "query_id": "Q07",
+    "type": "meaning",
+    "query": "A cancelled purchase should restore the number of units on hand. Where is that rule?",
+    "expected_id": "S02",
+    "retrieved_ids": [
+      "S07",
+      "S05",
+      "S02"
+    ],
+    "rank": 3,
+    "latency_ms": 0.17,
+    "wrong_repo_ids": []
+  },
+  {
+    "query_id": "Q08",
+    "type": "meaning",
+    "query": "Should an out-of-date voucher lower what the customer pays?",
+    "expected_id": "S04",
+    "retrieved_ids": [
+      "S04",
+      "S09",
+      "S03"
+    ],
+    "rank": 1,
+    "latency_ms": 0.12,
+    "wrong_repo_ids": []
+  },
+  {
+    "query_id": "Q09",
+    "type": "meaning",
+    "query": "What happens to products selected before the shopper logs in?",
+    "expected_id": "S06",
+    "retrieved_ids": [
+      "S03",
+      "S06",
+      "S01"
+    ],
+    "rank": 2,
+    "latency_ms": 0.11,
+    "wrong_repo_ids": []
+  },
+  {
+    "query_id": "Q10",
+    "type": "meaning",
+    "query": "Do we remove dashes from item codes when cleaning them?",
+    "expected_id": "S08",
+    "retrieved_ids": [
+      "S05",
+      "S06",
+      "S01"
+    ],
+    "rank": null,
+    "latency_ms": 0.11,
+    "wrong_repo_ids": []
+  },
+  {
+    "query_id": "Q11",
+    "type": "meaning",
+    "query": "Can a parcel go to a five-digit postal area?",
+    "expected_id": "S11",
+    "retrieved_ids": [
+      "S03",
+      "S01",
+      "S11"
+    ],
+    "rank": 3,
+    "latency_ms": 0.11,
+    "wrong_repo_ids": []
+  },
+  {
+    "query_id": "Q12",
+    "type": "meaning",
+    "query": "How long do we keep goods aside for someone who never pays?",
+    "expected_id": "S12",
+    "retrieved_ids": [
+      "S09",
+      "S05",
+      "S01"
+    ],
+    "rank": null,
+    "latency_ms": 0.13,
+    "wrong_repo_ids": []
+  }
+]
