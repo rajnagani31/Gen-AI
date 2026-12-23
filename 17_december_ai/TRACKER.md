@@ -4,7 +4,7 @@
 
 Use small standalone experiments first. Aim for a repeatable reviewer comparison and one engineering decision per topic by **Jan 12, 2027**. Integrate into NeroAI only when the evidence warrants it.
 
-**Today · Dec 21** — Close the Dec 18 dense lab. Explain the Q09 miss and confirm the Notion takeaway before BM25. See the saved evidence under Search. All dates below are flexible targets in IST. Only the progress log records study.
+**Next · Dec 22** — BM25 versus the verified dense baseline. The Dec 21 Q09 analysis is documented below. All dates are flexible targets in IST. Only the progress log records study.
 
 | Original plan | Revised plan |
 | --- | --- |
@@ -67,7 +67,9 @@ User confirmed the Dec 16–17 tasks and Notion notes are complete for the [M5�
 
 ### Search · December 21–24
 
-**Dec 18 evidence reviewed Dec 21** — [Indexing](../19_search/indexing.py) embeds symbol and text. [Retrieval](../19_search/retrivel.py) filters by repo. The [runner](../19_search/evaluate.py) saved [12 results](../19_search/dense_results.json) with ranks and latency. Rechecking those records against practice.json gives symbols 6/6, meanings 5/6, Hit@3 11/12, MRR@3 0.875 and zero wrong-repo IDs. Q09 returned S02, S01, S04 instead of S06. Q12 ranked second. This verifies the practical baseline only. The run date, study minutes, explanation and Notion entry remain unconfirmed.
+**Dec 18 evidence reviewed Dec 21** — [Indexing](../19_search/indexing.py) embeds symbol and text. [Retrieval](../19_search/retrivel.py) filters by repo. The [runner](../19_search/evaluate.py) saved [12 results](../19_search/dense_results.json) with ranks and latency. Rechecking those records against practice.json gives symbols 6/6, meanings 5/6, Hit@3 11/12, MRR@3 0.875 and zero wrong-repo IDs. Q09 returned S02, S01, S04 instead of S06. Q12 ranked second. The [Notion takeaway](https://app.notion.com/p/43a48539f60680ac9721e3aeb711eb78) explains dense retrieval and isolation. Its pending evaluation and isolation entries are superseded for these 12 queries by the saved results.
+
+**Q09 analysis added Dec 22** - The model embeds "products selected before the shopper logs in" and compares that vector with symbol-and-rule vectors by cosine similarity within shop. S06 describes combining guest and saved baskets after sign-in. The query emphasizes products before login and omits merging, which may have weakened the match to S06. Only the top three IDs were saved, so the exact cause and S06 rank are unknown. To test this hypothesis separately, compare the original with "How are guest and saved carts combined after sign-in?" using the same model and filter. Keep Q09 unchanged for the baseline.
 
 Read [Qdrant hybrid queries and reciprocal rank fusion](https://qdrant.tech/documentation/search/hybrid-queries/). Work on code and rule retrieval for NeroAI. The corpus has 12 shop records and two deliberately confusing billing records.
 
@@ -174,7 +176,7 @@ Blank fields mean unconfirmed. Append rows beyond Jan 12 as needed. Update the d
 | Dec 18 | — | — | — | — | — |
 | Dec 19 | — | — | — | — | — |
 | Dec 20 | — | — | — | — | — |
-| Dec 21 | — | — | — | — | — |
+| Dec 21 | — | Yes (dense concepts in Notion) | Yes (saved run) | Done | Dense baseline verified. Hit@3 11/12, MRR@3 0.875, no wrong-repo IDs. Q09 diagnosis added by assistant Dec 22. Study date and minutes unconfirmed. |
 | Dec 22 | — | — | — | — | — |
 | Dec 23 | — | — | — | — | — |
 | Dec 24 | — | — | — | — | — |

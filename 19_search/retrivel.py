@@ -40,7 +40,9 @@ if __name__ == "__main__":
 
     results = dense_search(
         # query="quote_shipping",
-        query = "When is delivery free?" ,
+        # query = "When is delivery free?" ,
+        # query = "reserve_stock",
+        query = "A cancelled purchase should restore the number of units on hand. Where is that rule?",
         repo="shop",
     )
     print(f"Found {len(results)} results")
