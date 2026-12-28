@@ -36,7 +36,7 @@ from rank_bm25 import BM25Okapi
 # ]
 
 documents = [
-    "stock stock stock stock ",
+    "stock stock stock stock",
     "stock refund",
     "stock checkout",
 ]

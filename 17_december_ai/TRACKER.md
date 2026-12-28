@@ -177,7 +177,7 @@ Blank fields mean unconfirmed. Append rows beyond Jan 12 as needed. Update the d
 | Dec 19 | — | — | — | — | — |
 | Dec 20 | — | — | — | — | — |
 | Dec 21 | — | Yes (dense concepts in Notion) | Yes (saved run) | Done | Dense baseline verified. Hit@3 11/12, MRR@3 0.875, no wrong-repo IDs. Q09 diagnosis added by assistant Dec 22. Study date and minutes unconfirmed. |
-| Dec 22 | — | — | — | — | — |
+| Dec 22 | — | — | — | Done (user-reported) | BM25 Notion takeaway confirmed by user. Practical test result and study date/minutes unconfirmed. |
 | Dec 23 | — | — | — | — | — |
 | Dec 24 | — | — | — | — | — |
 | Dec 25 | — | — | — | — | — |

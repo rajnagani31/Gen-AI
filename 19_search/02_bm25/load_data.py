@@ -12,7 +12,7 @@ query = data["search_queries"]
 retriever = BM25Retriever(
     documents=documents,
     repo="shop",
-    split_symbols=True,
+    split_symbols=False,
 )
 
 results = retriever.search(

@@ -51,6 +51,7 @@ def index_documents():
     for index, doc in enumerate(documents):
 
         content = f"{doc['symbol']}\n{doc['text']}"
+        print("[content]", content)
 
         vector = generate_embedding(content)
 
